@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>占いアプリ - 結果</title>
+</head>
+<body>
+    <main>
+        <h1>今日の運勢</h1>
+        <div class="rank {{ rank_class }}">{{ rank }}</div>
+        <p class="message">{{ message }}</p>
+        <a class="back_button" href="{{ url_for('uranai') }}">もう一度占う</a>
+    </main>
+</body>
+</html>
