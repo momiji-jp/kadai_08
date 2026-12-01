@@ -25,38 +25,62 @@ def janken_play():
     if not name:
         name = "名無しさん"
 
+    is_win = False
+
     # <input type="radio" id="hand_rock" value="rock" name="hand">
     # <input type="radio" id="hand_scissor" value="scissor" name="hand">
     # <input type="radio" id="hand_paper" value="paper" name="hand">
     hand = request.form.get("hand", None)
+    is_settai = request.form.get("is_settai")
 
-    # リストの中からランダムに選ぶ
-    cpu = random.choice(["rock", "scissor", "paper"])
-
-    # じゃんけん処理
-    if hand == cpu:
-        result_message = "あいこ"
-    else:
-        if hand == "rock":
-            if cpu == "scissor":
+    if is_settai:
+        is_win = True
+        if hand == None:
+                hand = "rock"
+                cpu = "scissor"
                 result_message = "{}の勝ち".format(name)
-            else:
-                result_message = "{}の負け".format(name)
-        elif hand == "scissor":
-            if cpu == "paper":
-                result_message = "{}の勝ち".format(name)
-            else:
-                result_message = "{}の負け".format(name)
-        elif hand == "paper":
-            if cpu == "rock":
-                result_message = "{}の勝ち".format(name)
-            else:
-                result_message = "{}の負け".format(name)
         else:
-            result_message = "後出しはダメです。"
+            if hand == "rock":
+                cpu = "scissor"
+                result_message = "{}の勝ち".format(name)
+            elif hand == "scissor":
+                cpu = "paper"
+                result_message = "{}の勝ち".format(name)
+            elif hand == "paper":
+                cpu = "rock"
+                result_message = "{}の勝ち".format(name)
+    else:
+        # リストの中からランダムに選ぶ
+        cpu = random.choice(["rock", "scissor", "paper"])
+
+        # じゃんけん処理
+        if hand == cpu:
+            result_message = "あいこ"
+        else:
+            if hand == "rock":
+                if cpu == "scissor":
+                    result_message = "{}の勝ち".format(name)
+                    is_win = True
+                else:
+                    result_message = "{}の負け".format(name)
+            elif hand == "scissor":
+                if cpu == "paper":
+                    result_message = "{}の勝ち".format(name)
+                    is_win = True
+                else:
+                    result_message = "{}の負け".format(name)
+            elif hand == "paper":
+                if cpu == "rock":
+                    result_message = "{}の勝ち".format(name)
+                    is_win = True
+                else:
+                    result_message = "{}の負け".format(name)
+            else:
+                result_message = "後出しはダメです。"
 
     # 渡したいデータを先に定義しておいてもいいし、テンプレートを先に作っておいても良い
-    return render_template('janken_play.html',result_message=result_message,name=name,hand=hand,cpu=cpu)
+    # return render_template('janken_play.html',result_message=result_message,name=name,hand=hand,cpu=cpu)
+    return render_template('janken_play.html',result_message=result_message,name=name,hand=hand,cpu=cpu, is_win=is_win)
 
 
 if __name__ == '__main__':
