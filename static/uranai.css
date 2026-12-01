@@ -1,0 +1,178 @@
+/* static/uranai.css */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif;
+    color: #1f1a17;
+
+    /* 和紙色 + 二十八宿の図。multiplyで画像の白を和紙色に馴染ませる */
+    background-color: #eadfc4;
+    background-image: url("senseijutu-7.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: auto 100vh;
+    background-blend-mode: multiply;
+}
+
+main {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px 28px;
+    text-align: center;
+    background: rgba(247, 240, 222, 0.92);
+    border: 4px double #1f1a17;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+    margin: 0 0 28px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 0.3em;
+    color: #1f1a17;
+}
+
+/* 見出しの下に朱色の線 */
+h1::after {
+    content: "";
+    display: block;
+    width: 3em;
+    height: 3px;
+    margin: 12px auto 0;
+    background: #b3261e;
+}
+
+/* ===== フォームページ ===== */
+
+/* 各入力行：ラベルと入力欄を横並びにする */
+form p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 20px;
+}
+
+label {
+    flex: 0 0 4.5em;   /* ラベル幅をそろえて入力欄の左端を合わせる */
+    text-align: left;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="date"] {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #1f1a17;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid #1f1a17;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus {
+    border-color: #b3261e;
+    box-shadow: 0 0 0 2px rgba(179, 38, 30, 0.25);
+}
+
+/* 判子のような朱色ボタン */
+button {
+    width: 100%;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: bold;
+    letter-spacing: 0.5em;
+    text-indent: 0.5em;   /* letter-spacingで右にずれる分を補正 */
+    color: #fff8e7;
+    background: #b3261e;
+    border: 2px solid #1f1a17;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+button:hover {
+    background: #8f1c16;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ===== 結果ページ ===== */
+
+.result_name {
+    margin: 0 0 20px;
+    font-size: 0.95rem;
+}
+
+/* 運勢：判子のような四角い枠 */
+.rank {
+    display: inline-block;
+    margin: 0 0 28px;
+    padding: 18px 40px;
+    font-size: 4rem;
+    font-weight: bold;
+    line-height: 1.2;
+    letter-spacing: 0.2em;
+    text-indent: 0.2em;
+    color: #b3261e;
+    border: 6px solid #b3261e;
+    transform: rotate(-3deg);
+}
+
+.rank.daikichi { color: #fff8e7; background: #b3261e; }
+.rank.kyo { color: #1f1a17; border-color: #1f1a17; }
+
+.message {
+    margin: 0 0 24px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.lucky {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    margin: 0 0 28px;
+    padding: 16px;
+    text-align: left;
+    border-top: 1px solid #1f1a17;
+    border-bottom: 1px solid #1f1a17;
+}
+
+.lucky dt { font-weight: bold; }
+.lucky dd { margin: 0; text-align: right; }
+
+/* リンクをボタンに見せる */
+.back_button {
+    display: block;
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    text-decoration: none;
+    color: #fff8e7;
+    background: #b3261e;
+    border: 2px solid #1f1a17;
+    transition: background 0.2s;
+}
+
+.back_button:hover { background: #8f1c16; }
